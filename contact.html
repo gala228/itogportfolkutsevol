@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Портфолио Куцевол Галины</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <style>
+        /* CSS переменные */
+        :root {
+            --primary: #4f2e11;
+            --secondary: #8b5a2b;
+            --accent: #d4a76a;
+            --accent-light: #e8c9a0;
+            --light: #f9f5f0;
+            --dark: #2c1a0a;
+            --gray: #f4f4f4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 12px;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Базовые стили */
+        body {
+            font-family: 'Calibri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка страницы */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 167, 106, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 245, 240, 0.98) 100%);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent));
+        }
+
+        .page-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent, var(--accent));
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-top: 20px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Навигация по курсам */
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .nav-link {
+            padding: 14px 28px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 167, 106, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .nav-link:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(79, 46, 17, 0.3);
+        }
+
+        /* Основной контент */
+        .main-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-description {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Контактная информация */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(212, 167, 106, 0.3);
+        }
+
+        .contact-title {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(79, 46, 17, 0.2);
+        }
+
+        .contact-link:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(79, 46, 17, 0.3);
+        }
+
+        .contact-link .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Социальные сети */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            transition: var(--transition);
+            text-align: center;
+            width: 250px;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.6rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(212, 167, 106, 0.3);
+        }
+
+        .social-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .social-description {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Карта контактов */
+        .contact-map {
+            margin-top: 40px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .map-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .map-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(212, 167, 106, 0.08);
+            border-radius: var(--border-radius);
+            min-width: 200px;
+        }
+
+        .info-label {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Кнопка возврата */
+        .back-button {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(79, 46, 17, 0.3);
+        }
+
+        .back-button:hover::before {
+            width: 350px;
+            height: 350px;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            margin-top: 80px;
+            color: var(--secondary);
+            font-size: 1rem;
+            border-top: 1px solid rgba(79, 46, 17, 0.1);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-card, .social-card, .contact-map {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .contact-card { animation-delay: 0.1s; }
+        .social-card { animation-delay: 0.3s; }
+        .contact-map { animation-delay: 0.5s; }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page-header {
+                padding: 30px 20px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .page-navigation {
+                padding: 20px;
+            }
+            
+            .nav-link {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .contacts-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .social-media {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .back-button {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .nav-link {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .contact-card {
+                padding: 20px;
+            }
+            
+            .contact-link {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .info-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка страницы -->
+        <header class="page-header">
+            <h1 class="page-title">Контактная информация</h1>
+            <p class="page-subtitle">Свяжитесь со мной удобным для вас способом</p>
+        </header>
+
+        <!-- Навигация по курсам -->
+        <nav class="page-navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">Свяжитесь со мной</h2>
+                <p class="section-description">
+                    Вы можете связаться со мной по телефону, электронной почте или через мессенджеры. 
+                    Буду рада ответить на ваши вопросы!
+                </p>
+            </div>
+            
+            <!-- Контактная информация -->
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3 class="contact-title">Телефон</h3>
+                    <p class="contact-info">Позвоните мне в любое удобное время</p>
+                    <a href="tel:+79143884572" class="contact-link">
+                        <span class="icon">📞</span>
+                        +7 (914) 388-45-72
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3 class="contact-title">Электронная почта</h3>
+                    <p class="contact-info">Напишите на почту, отвечу в течение дня</p>
+                    <a href="mailto:kucevolgalina88@gmail.com" class="contact-link">
+                        <span class="icon">📧</span>
+                        kucevolgalina88@gmail.com
+                    </a>
+                    <a href="mailto:kucevolgalina46@gmail.com" class="contact-link" style="margin-top: 10px;">
+                        <span class="icon">📧</span>
+                        kucevolgalina46@gmail.com
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3 class="contact-title">Местоположение</h3>
+                    <p class="contact-info">ГПОАУ АО АПК, 344 группа</p>
+                    <p class="contact-info" style="font-size: 1rem; margin-top: 10px; color: var(--secondary);">
+                        Амурская область
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Социальные сети и мессенджеры -->
+            <div style="margin-top: 60px;">
+                <h3 style="color: var(--primary); text-align: center; margin-bottom: 30px; font-size: 1.8rem;">
+                    Мессенджеры
+                </h3>
+                
+                <div class="social-media">
+                    <div class="social-card">
+                        <div class="social-icon">📨</div>
+                        <h4 class="social-title">Telegram</h4>
+                        <p class="social-description">Быстрая связь через Telegram /p>
+                        <a href="https://t.me/Gggala_gala" target="_blank" class="contact-link">
+                            <span class="icon">✈️</span>
+                            Написать в Telegram
+                        </a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">👥</div>
+                        <h4 class="social-title">ВКонтакте</h4>
+                        <p class="social-description">Связь через ВК</p>
+                        <a href="https://https://vk.com/id718910200" target="_blank" class="contact-link">
+                            <span class="icon">💬</span>
+                            Написать в ВК
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="contact-map">
+                <h4 class="map-title">Дополнительная информация</h4>
+                <div class="map-info">
+                    <div class="info-item">
+                        <div class="info-label">Время ответа</div>
+                        <div class="info-value">В течение 24 часов</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Формат связи</div>
+                        <div class="info-value">Текст</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Часовой пояс</div>
+                        <div class="info-value">МСК +7 (Якутск)</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Кнопка возврата -->
+        <div style="text-align: center;">
+            <a href="index.html" class="back-button">Вернуться на главную страницу</a>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>&copy; 2025 Электронное портфолио Куцевол Галины | ГПОАУ АО АПК, 344 группа</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--secondary);">
+                Для связи используйте указанные контакты. Все права защищены.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Анимация появления элементов при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за карточками
+            document.querySelectorAll('.contact-card, .social-card, .contact-map').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Подсветка активной страницы
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (currentPage === linkPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Добавляем реальные ссылки на мессенджеры (нужно заменить на актуальные)
+            const telegramLink = document.querySelector('a[href="https://t.me/ваш_telegram"]');
+            const vkLink = document.querySelector('a[href="https://vk.com/ваш_vk"]');
+            
+            // Здесь можно заменить ссылки на реальные, когда они будут известны
+            // telegramLink.href = "https://t.com/ваш_telegram";
+            // vkLink.href = "https://vk.com/ваш_vk";
+            
+            // Сообщение о необходимости указать реальные ссылки
+            console.log("Не забудьте заменить ссылки на мессенджеры на реальные в коде!");
+        });
+    </script>
+</body>
+</html>

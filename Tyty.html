@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 курс | Портфолио Куцевол Галины</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <style>
+        /* CSS переменные */
+        :root {
+            --primary: #4f2e11;
+            --secondary: #8b5a2b;
+            --accent: #d4a76a;
+            --accent-light: #e8c9a0;
+            --light: #f9f5f0;
+            --dark: #2c1a0a;
+            --gray: #f4f4f4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 12px;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Базовые стили */
+        body {
+            font-family: 'Calibri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 167, 106, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 245, 240, 0.98) 100%);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent));
+        }
+
+        .page-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent, var(--accent));
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-top: 20px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(212, 167, 106, 0.4);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Навигация по курсам */
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .nav-link {
+            padding: 14px 28px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 167, 106, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .nav-link:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(79, 46, 17, 0.3);
+        }
+
+        /* Основной контент */
+        .main-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-description {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Галерея изображений - 3 колонки */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .image-card {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background: white;
+        }
+
+        .image-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: white;
+            padding: 25px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .image-card:hover .image-info {
+            transform: translateY(0);
+        }
+
+        .image-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .image-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .image-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Декоративные элементы */
+        .decoration-element {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .decoration-1 {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 167, 106, 0.15) 0%, transparent 70%);
+            top: 10%;
+            right: 10%;
+        }
+
+        .decoration-2 {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            background: rgba(79, 46, 17, 0.1);
+            bottom: 20%;
+            left: 8%;
+            transform: rotate(45deg);
+        }
+
+        /* Модальное окно для полноэкранного просмотра */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 92%;
+            max-height: 88%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 30px;
+            right: 35px;
+            color: white;
+            font-size: 2.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.5);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+            background: rgba(0, 0, 0, 0.8);
+            transform: rotate(90deg);
+            border-color: var(--accent);
+        }
+
+        .modal-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 2rem;
+            z-index: 1001;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-nav:hover {
+            background: rgba(212, 167, 106, 0.9);
+            color: var(--dark);
+            border-color: var(--accent);
+            transform: translateY(-50%) scale(1.15);
+        }
+
+        .modal-prev {
+            left: 30px;
+        }
+
+        .modal-next {
+            right: 30px;
+        }
+
+        .modal-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            z-index: 1001;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-info-modal {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            max-width: 85%;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Кнопка возврата */
+        .back-button {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(79, 46, 17, 0.3);
+        }
+
+        .back-button:hover::before {
+            width: 350px;
+            height: 350px;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            margin-top: 80px;
+            color: var(--secondary);
+            font-size: 1rem;
+            border-top: 1px solid rgba(79, 46, 17, 0.1);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .image-card {
+            animation: slideUp 0.6s ease-out forwards;
+            animation-delay: calc(var(--animation-order) * 0.2s);
+            opacity: 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            
+            .image-card {
+                height: 420px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page-title {
+                font-size: 2.4rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .image-card {
+                height: 400px;
+            }
+            
+            .page-navigation {
+                padding: 20px;
+            }
+            
+            .nav-link {
+                padding: 12px 22px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .page-header {
+                padding: 30px 20px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .page-navigation {
+                padding: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            
+            .image-card {
+                height: 450px;
+            }
+            
+            .modal-nav {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+            
+            .modal-prev {
+                left: 20px;
+            }
+            
+            .modal-next {
+                right: 20px;
+            }
+            
+            .modal-close {
+                top: 20px;
+                right: 25px;
+                width: 50px;
+                height: 50px;
+                font-size: 2.2rem;
+            }
+            
+            .decoration-1, .decoration-2 {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                gap: 20px;
+            }
+            
+            .image-card {
+                height: 380px;
+            }
+            
+            .page-navigation {
+                gap: 10px;
+            }
+            
+            .nav-link {
+                flex: 1;
+                min-width: 110px;
+                text-align: center;
+            }
+            
+            .modal-content {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 0;
+            }
+            
+            .image-info-modal {
+                bottom: 70px;
+                font-size: 0.9rem;
+                padding: 12px 18px;
+            }
+            
+            .modal-counter {
+                bottom: 20px;
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+            
+            .back-button {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .image-card {
+                height: 350px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .year-badge {
+                padding: 8px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="decoration-element decoration-1"></div>
+    <div class="decoration-element decoration-2"></div>
+    
+    <!-- Модальное окно для полноэкранного просмотра -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <button class="modal-nav modal-prev">&#10094;</button>
+        <button class="modal-nav modal-next">&#10095;</button>
+        <img class="modal-content" id="modalImage" alt="Увеличенное изображение">
+        <div class="image-info-modal">
+            <div id="modalTitle">Грамота/Сертификат</div>
+            <div id="modalDescription" style="font-size: 1rem; opacity: 0.9; margin-top: 8px;">4 курс</div>
+        </div>
+        <div class="modal-counter">
+            <span id="currentImage">1</span> из <span id="totalImages">0</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Шапка страницы -->
+        <header class="page-header">
+            <h1 class="page-title">Четвёртый курс</h1>
+            <p class="page-subtitle">Достижения и награды выпускного года</p>
+            <div class="year-badge">2025-2026 учебный год</div>
+        </header>
+
+        <!-- Навигация по курсам -->
+        <nav class="page-navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="one.html" class="nav-link">1 курс</a>
+            <a href="ty.html" class="nav-link">2 курс</a>
+            <a href="tri.html" class="nav-link">3 курс</a>
+            <a href="Tyty.html" class="nav-link active">4 курс</a>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">Грамоты и сертификаты 4 курса</h2>
+                <p class="section-description">
+                    На этой странице представлены грамоты и сертификаты, полученные в течение четвёртого курса обучения.
+                </p>
+            </div>
+            
+            <!-- Галерея изображений -->
+  <div class="gallery-grid">
+                <div class="image-card" style="--animation-order: 1;" data-index="0" data-title="Грамота/Сертификат" data-description="4 курс">
+                    <div class="image-number">1</div>
+                    <img src="img/2026.jpg" alt="Грамота/Сертификат 1" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Грамота/Сертификат</div>
+                        <div class="image-subtitle">4 курс</div>
+                    </div>
+                </div>
+
+            <div class="gallery-grid">
+                <div class="image-card" style="--animation-order: 1;" data-index="0" data-title="Грамота/Сертификат" data-description="4 курс">
+                    <div class="image-number">1</div>
+                    <img src="img/куцевол 1.jpg" alt="Грамота/Сертификат 1" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Грамота/Сертификат</div>
+                        <div class="image-subtitle">4 курс</div>
+                    </div>
+                </div>
+                
+                <div class="image-card" style="--animation-order: 2;" data-index="1" data-title="Грамота/Сертификат" data-description="4 курс">
+                    <div class="image-number">2</div>
+                    <img src="img/куцевол 2.jpg" alt="Грамота/Сертификат 2" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Грамота/Сертификат</div>
+                        <div class="image-subtitle">4 курс</div>
+                    </div>
+                </div>
+                
+                <div class="image-card" style="--animation-order: 3;" data-index="2" data-title="Грамота/Сертификат" data-description="4 курс">
+                    <div class="image-number">3</div>
+                    <img src="img/куцевол 3.jpg" alt="Грамота/Сертификат 3" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Грамота/Сертификат</div>
+                        <div class="image-subtitle">4 курс</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Кнопка возврата -->
+        <div style="text-align: center;">
+            <a href="index.html" class="back-button">Вернуться на главную страницу</a>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>&copy; 2025 Электронное портфолио Куцевол Галины ГПОАУ АО АПК, 344 группа</p>
+        </footer>
+    </div>
+
+    <script>
+        // Полноэкранный просмотр изображений
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const currentImageSpan = document.getElementById('currentImage');
+            const totalImagesSpan = document.getElementById('totalImages');
+            const closeBtn = document.querySelector('.modal-close');
+            const prevBtn = document.querySelector('.modal-prev');
+            const nextBtn = document.querySelector('.modal-next');
+            
+            // Собираем все изображения со страницы
+            const imageCards = document.querySelectorAll('.image-card');
+            const images = Array.from(imageCards).map(card => ({
+                src: card.querySelector('img').src,
+                title: card.getAttribute('data-title'),
+                description: card.getAttribute('data-description'),
+                index: parseInt(card.getAttribute('data-index'))
+            }));
+            
+            let currentIndex = 0;
+            totalImagesSpan.textContent = images.length;
+            
+            // Открытие модального окна при клике на карточку
+            imageCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    currentIndex = index;
+                    updateModal();
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Обновление содержимого модального окна
+            function updateModal() {
+                if (images.length === 0) return;
+                
+                const currentImage = images[currentIndex];
+                modalImg.src = currentImage.src;
+                modalTitle.textContent = currentImage.title;
+                modalDescription.textContent = currentImage.description;
+                currentImageSpan.textContent = currentIndex + 1;
+                
+                // Предзагрузка соседних изображений
+                preloadAdjacentImages();
+            }
+            
+            // Предзагрузка соседних изображений
+            function preloadAdjacentImages() {
+                const nextIndex = (currentIndex + 1) % images.length;
+                const prevIndex = (currentIndex - 1 + images.length) % images.length;
+                
+                [nextIndex, prevIndex].forEach(index => {
+                    const img = new Image();
+                    img.src = images[index].src;
+                });
+            }
+            
+            // Закрытие модального окна
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Показать следующее изображение
+            function showNextImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateModal();
+            }
+            
+            // Показать предыдущее изображение
+            function showPrevImage() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateModal();
+            }
+            
+            // Обработчики событий для элементов управления
+            closeBtn.addEventListener('click', closeModal);
+            nextBtn.addEventListener('click', showNextImage);
+            prevBtn.addEventListener('click', showPrevImage);
+            
+            // Закрытие по клику на затемненную область
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Управление с клавиатуры
+            document.addEventListener('keydown', function(e) {
+                if (!modal.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        closeModal();
+                        break;
+                    case 'ArrowRight':
+                    case ' ':
+                        showNextImage();
+                        break;
+                    case 'ArrowLeft':
+                        showPrevImage();
+                        break;
+                }
+            });
+            
+            // Свайпы для мобильных устройств
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            modal.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            modal.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        showNextImage();
+                    } else {
+                        showPrevImage();
+                    }
+                }
+            }
+            
+            // Предзагрузка изображений при загрузке страницы
+            window.addEventListener('load', function() {
+                // Загружаем все изображения сразу (их всего 3)
+                images.forEach(img => {
+                    const image = new Image();
+                    image.src = img.src;
+                });
+            });
+            
+            // Анимация появления карточек при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за карточками изображений
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(40px)';
+                card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        #main-content {
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .project-section {
+            margin: 30px 0;
+        }
+        .project-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .image-container img {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .image-container img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Стили для модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close:hover {
+            color: #f44336;
+        }
+        
+        .caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Навигация в модальном окне */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+        
+        .prev:hover, .next:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        
+        .prev {
+            left: 20px;
+        }
+        
+        .next {
+            right: 20px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .image-container img {
+                width: 100%;
+                max-width: 300px;
+                height: 180px;
+            }
+            
+            .prev, .next {
+                font-size: 20px;
+                padding: 10px;
+            }
+            
+            .close {
+                font-size: 30px;
+                top: 10px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="main-content">
+        <h1>Проекты</h1>
+       <div class="project-section">
+            <div class="project-title">Разработка системы учета стажировок новых сотрудников "Азиатско-Тихоокеанский банк"(АО)</div>
+        <div class="project-section">
+            <div class="image-container">
+                <img src="gramoty/2026.png" alt="Postgre SQL - Макет сайта 2" class="modal-image">
+                <img src="gramoty/20261.png" alt="Postgre SQL - Макет сайта 3" class="modal-image">
+                <img src="gramoty/20262.png" alt="Postgre SQL - Макет сайта 4" class="modal-image">
+                <img src="gramoty/20263.png" alt="Postgre SQL - Макет сайта 2" class="modal-image">
+                <img src="gramoty/20264.png" alt="Postgre SQL - Макет сайта 3" class="modal-image">
+                <img src="gramoty/20265.png" alt="Postgre SQL - Макет сайта 4" class="modal-image">
+           <img src="gramoty/20267.png" alt="Postgre SQL - Макет сайта 4" class="modal-image">  </div>
+        </div>
+        
+       
+    
+    <!-- Модальное окно для изображений -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption" class="caption"></div>
+    </div>
+
+    <script>
+        // Получаем все изображения
+        const images = document.querySelectorAll('.modal-image');
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const captionText = document.getElementById('caption');
+        const closeBtn = document.querySelector('.close');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        
+        let currentIndex = 0;
+        let allImages = [];
+        
+        // Собираем все изображения в один массив
+        function collectAllImages() {
+            allImages = Array.from(images);
+        }
+        
+        // Открываем модальное окно
+        function openModal(index) {
+            currentIndex = index;
+            modal.style.display = 'flex';
+            modalImg.src = allImages[currentIndex].src;
+            captionText.innerHTML = allImages[currentIndex].alt;
+            document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы
+        }
+        
+        // Закрываем модальное окно
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Восстанавливаем прокрутку
+        }
+        
+        // Показываем следующее изображение
+        function showNext() {
+            currentIndex = (currentIndex + 1) % allImages.length;
+            modalImg.src = allImages[currentIndex].src;
+            captionText.innerHTML = allImages[currentIndex].alt;
+        }
+        
+        // Показываем предыдущее изображение
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+            modalImg.src = allImages[currentIndex].src;
+            captionText.innerHTML = allImages[currentIndex].alt;
+        }
+        
+        // Обработчики событий
+        images.forEach((img, index) => {
+            img.addEventListener('click', () => {
+                collectAllImages();
+                openModal(index);
+            });
+        });
+        
+        closeBtn.addEventListener('click', closeModal);
+        nextBtn.addEventListener('click', showNext);
+        prevBtn.addEventListener('click', showPrev);
+        
+        // Закрытие при клике вне изображения
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Навигация с помощью клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (modal.style.display === 'flex') {
+                if (e.key === 'Escape') {
+                    closeModal();
+                } else if (e.key === 'ArrowRight') {
+                    showNext();
+                } else if (e.key === 'ArrowLeft') {
+                    showPrev();
+                }
+            }
+        });
+        
+        // Предзагрузка изображений для плавного перехода
+        window.addEventListener('load', () => {
+            collectAllImages();
+        });
+    </script>
+</body>
+</html>

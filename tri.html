@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 курс | Портфолио Куцевол Галины</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <style>
+        /* CSS переменные */
+        :root {
+            --primary: #4f2e11;
+            --secondary: #8b5a2b;
+            --accent: #d4a76a;
+            --accent-light: #e8c9a0;
+            --light: #f9f5f0;
+            --dark: #2c1a0a;
+            --gray: #f4f4f4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 12px;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Базовые стили */
+        body {
+            font-family: 'Calibri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 167, 106, 0.3);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+        }
+
+        .page-title {
+            color: var(--primary);
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent, var(--accent));
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--dark);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(212, 167, 106, 0.3);
+        }
+
+        /* Навигация по курсам */
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-link {
+            padding: 12px 25px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 167, 106, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .nav-link:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Секции семестров */
+        .semester-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            transition: var(--transition);
+        }
+
+        .semester-section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .semester-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        .semester-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .semester-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--dark);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Галерея изображений */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            justify-items: center;
+        }
+
+        .image-card {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .image-card:hover .image-info {
+            transform: translateY(0);
+        }
+
+        .image-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .image-type {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .image-counter {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* Декоративные элементы */
+        .decoration-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            z-index: 1;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+            border-top: 3px solid var(--accent);
+            border-left: 3px solid var(--accent);
+            border-radius: 15px 0 0 0;
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            border-bottom: 3px solid var(--accent);
+            border-right: 3px solid var(--accent);
+            border-radius: 0 0 15px 0;
+        }
+
+        /* Модальное окно для полноэкранного просмотра */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.97);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 5px;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+            background: rgba(0, 0, 0, 0.8);
+            transform: rotate(90deg);
+        }
+
+        .modal-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.8rem;
+            z-index: 1001;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-nav:hover {
+            background: rgba(212, 167, 106, 0.8);
+            color: var(--dark);
+            border-color: var(--accent);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-prev {
+            left: 25px;
+        }
+
+        .modal-next {
+            right: 25px;
+        }
+
+        .modal-counter {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1001;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-info-modal {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            max-width: 80%;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Кнопка возврата */
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .back-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(79, 46, 17, 0.1);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Статистика семестра */
+        .semester-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(212, 167, 106, 0.1);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .semester-section {
+            animation: slideUp 0.5s ease-out forwards;
+            animation-delay: calc(var(--animation-order) * 0.1s);
+            opacity: 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .image-card {
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .semester-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .image-card {
+                height: 350px;
+            }
+            
+            .semester-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .page-header {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .page-navigation {
+                padding: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .semester-section {
+                padding: 20px;
+            }
+            
+            .semester-title {
+                font-size: 1.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            
+            .image-card {
+                height: 320px;
+            }
+            
+            .modal-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .modal-prev {
+                left: 15px;
+            }
+            
+            .modal-next {
+                right: 15px;
+            }
+            
+            .modal-close {
+                top: 15px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-card {
+                height: 350px;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .page-navigation {
+                gap: 10px;
+            }
+            
+            .nav-link {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .modal-content {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 0;
+            }
+            
+            .image-info-modal {
+                bottom: 60px;
+                font-size: 0.9rem;
+            }
+            
+            .modal-counter {
+                bottom: 15px;
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Модальное окно для полноэкранного просмотра -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <button class="modal-nav modal-prev">&#10094;</button>
+        <button class="modal-nav modal-next">&#10095;</button>
+        <img class="modal-content" id="modalImage" alt="Увеличенное изображение">
+        <div class="image-info-modal">
+            <div id="modalTitle">Название изображения</div>
+            <div id="modalDescription" style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Описание</div>
+        </div>
+        <div class="modal-counter">
+            <span id="currentImage">1</span> из <span id="totalImages">0</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Шапка страницы -->
+        <header class="page-header">
+            <h1 class="page-title">Третий курс обучения</h1>
+            <p class="page-subtitle">Углубленное изучение и профессиональный рост</p>
+            <div class="year-badge">2024-2025 учебный год</div>
+        </header>
+
+        <!-- Навигация по курсам -->
+        <nav class="page-navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="one.html" class="nav-link">1 курс</a>
+            <a href="ty.html" class="nav-link">2 курс</a>
+            <a href="tri.html" class="nav-link active">3 курс</a>
+            <a href="Tyty.html" class="nav-link">4 курс</a>
+        </nav>
+
+        <!-- Первый семестр -->
+        <section class="semester-section" style="--animation-order: 1;">
+            <div class="decoration-corner corner-tl"></div>
+            <div class="decoration-corner corner-br"></div>
+            
+            <div class="semester-header">
+                <h2 class="semester-title">Первый семестр</h2>
+                <div class="semester-badge">Сентябрь - Декабрь</div>
+            </div>
+            <div class="gallery-grid" id="semester1">
+                <div class="image-card" data-index="0" data-title="Учебная работа" data-description="Результат учебной деятельности за 3 курс">
+                    <div class="image-counter">1</div>
+                    <img src="img/photo_5217827297304898017_y.jpg" alt="Учебная работа" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Учебная работа</div>
+                        <div class="image-type">Результат деятельности</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="1" data-title="Достижение" data-description="Достижение в учебной деятельности">
+                    <div class="image-counter">2</div>
+                    <img src="img/kkkk.jpg" alt="Достижение" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Достижение</div>
+                        <div class="image-type">Учебный результат</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="2" data-title="Учебная работа" data-description="Результат учебной деятельности">
+                    <div class="image-counter">3</div>
+                    <img src="gramoty/sssss.jpg" alt="Учебная работа" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Учебная работа</div>
+                        <div class="image-type">Результат деятельности</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="3" data-title="Сертификат" data-description="Сертификат об успешном прохождении курса">
+                    <div class="image-counter">4</div>
+                    <img src="gramoty/Снимок экрана 2025-05-21 011117.png" alt="Сертификат" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Сертификат</div>
+                        <div class="image-type">Документ об обучении</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="4" data-title="Сертификат Stepik" data-description="Сертификат платформы Stepik">
+                    <div class="image-counter">5</div>
+                    <img src="gramoty/stepic.png" alt="Сертификат Stepik" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Сертификат Stepik</div>
+                        <div class="image-type">Онлайн-платформа</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="5" data-title="Сертификат Stepik" data-description="Дополнительный сертификат платформы Stepik">
+                    <div class="image-counter">6</div>
+                    <img src="gramoty/stepic2.png" alt="Сертификат Stepik" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Сертификат Stepik</div>
+                        <div class="image-type">Онлайн-платформа</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Второй семестр -->
+        <section class="semester-section" style="--animation-order: 2;">
+            <div class="decoration-corner corner-tl"></div>
+            <div class="decoration-corner corner-br"></div>
+            
+            <div class="semester-header">
+                <h2 class="semester-title">Второй семестр</h2>
+                <div class="semester-badge">Январь - Июнь</div>
+            </div>
+            
+            
+            <div class="gallery-grid" id="semester2">
+                <div class="image-card" data-index="6" data-title="Учебная работа" data-description="Результат учебной деятельности во втором семестре">
+                    <div class="image-counter">1</div>
+                    <img src="gramoty/photo_5273821172489910445_y.jpg" alt="Учебная работа" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Учебная работа</div>
+                        <div class="image-type">Результат деятельности</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="7" data-title="Достижение" data-description="Достижение в учебной деятельности">
+                    <div class="image-counter">2</div>
+                    <img src="gramoty/photo_5276274767047027139_y.jpg" alt="Достижение" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Достижение</div>
+                        <div class="image-type">Учебный результат</div>
+                    </div>
+                </div>
+                <div class="image-card" data-index="8" data-title="Учебная работа" data-description="Результат учебной деятельности">
+                    <div class="image-counter">3</div>
+                    <img src="gramoty/photo_5276389850695726649_y.jpg" alt="Учебная работа" loading="lazy">
+                    <div class="image-info">
+                        <div class="image-title">Учебная работа</div>
+                        <div class="image-type">Результат деятельности</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Информация о курсе -->
+        <section class="semester-section" style="--animation-order: 3; background: linear-gradient(135deg, rgba(212, 167, 106, 0.1) 0%, var(--card-bg) 100%);">
+            <h2 style="color: var(--primary); text-align: center; margin-bottom: 20px;">Обзор 3 курса</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: var(--border-radius); border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--secondary); margin-bottom: 10px;">🎯 Основные достижения</h3>
+                    <p>На третьем курсе произошло углубление в профессиональные дисциплины, освоение новых технологий и участие в специализированных проектах.</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: var(--border-radius); border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--secondary); margin-bottom: 10px;">📚 Изученные технологии</h3>
+                    <p>Расширение знаний в области современных технологий, работа с профессиональными инструментами и платформами дополнительного образования.</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: var(--border-radius); border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--secondary); margin-bottom: 10px;">🏆 Успехи</h3>
+                    <p>Получение сертификатов онлайн-платформ, успешное выполнение учебных проектов и активное участие в образовательных мероприятиях.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Кнопка возврата -->
+        <div style="text-align: center;">
+            <a href="index.html" class="back-button">Вернуться на главную страницу</a>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>&copy; 2025 Электронное портфолио Куцевол Галины ГПОАУ АО АПК, 344 группа</p>
+        </footer>
+    </div>
+
+    <script>
+        // Полноэкранный просмотр изображений
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const currentImageSpan = document.getElementById('currentImage');
+            const totalImagesSpan = document.getElementById('totalImages');
+            const closeBtn = document.querySelector('.modal-close');
+            const prevBtn = document.querySelector('.modal-prev');
+            const nextBtn = document.querySelector('.modal-next');
+            
+            // Собираем все изображения со страницы
+            const imageCards = document.querySelectorAll('.image-card');
+            const images = Array.from(imageCards).map(card => ({
+                src: card.querySelector('img').src,
+                title: card.getAttribute('data-title'),
+                description: card.getAttribute('data-description'),
+                index: parseInt(card.getAttribute('data-index'))
+            }));
+            
+            let currentIndex = 0;
+            totalImagesSpan.textContent = images.length;
+            
+            // Открытие модального окна при клике на карточку
+            imageCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    currentIndex = index;
+                    updateModal();
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Обновление содержимого модального окна
+            function updateModal() {
+                if (images.length === 0) return;
+                
+                const currentImage = images[currentIndex];
+                modalImg.src = currentImage.src;
+                modalTitle.textContent = currentImage.title;
+                modalDescription.textContent = currentImage.description;
+                currentImageSpan.textContent = currentIndex + 1;
+                
+                // Предзагрузка соседних изображений
+                preloadAdjacentImages();
+            }
+            
+            // Предзагрузка соседних изображений
+            function preloadAdjacentImages() {
+                const nextIndex = (currentIndex + 1) % images.length;
+                const prevIndex = (currentIndex - 1 + images.length) % images.length;
+                
+                [nextIndex, prevIndex].forEach(index => {
+                    const img = new Image();
+                    img.src = images[index].src;
+                });
+            }
+            
+            // Закрытие модального окна
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Показать следующее изображение
+            function showNextImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateModal();
+            }
+            
+            // Показать предыдущее изображение
+            function showPrevImage() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateModal();
+            }
+            
+            // Обработчики событий для элементов управления
+            closeBtn.addEventListener('click', closeModal);
+            nextBtn.addEventListener('click', showNextImage);
+            prevBtn.addEventListener('click', showPrevImage);
+            
+            // Закрытие по клику на затемненную область
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Управление с клавиатуры
+            document.addEventListener('keydown', function(e) {
+                if (!modal.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        closeModal();
+                        break;
+                    case 'ArrowRight':
+                    case ' ':
+                        showNextImage();
+                        break;
+                    case 'ArrowLeft':
+                        showPrevImage();
+                        break;
+                }
+            });
+            
+            // Свайпы для мобильных устройств
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            modal.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            modal.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        showNextImage();
+                    } else {
+                        showPrevImage();
+                    }
+                }
+            }
+            
+            // Предзагрузка изображений
+            window.addEventListener('load', function() {
+                // Загружаем первые 4 изображения сразу
+                const initialLoadCount = Math.min(4, images.length);
+                for (let i = 0; i < initialLoadCount; i++) {
+                    const img = new Image();
+                    img.src = images[i].src;
+                }
+                
+                // Остальные загружаем с задержкой
+                setTimeout(() => {
+                    for (let i = initialLoadCount; i < images.length; i++) {
+                        const img = new Image();
+                        img.src = images[i].src;
+                    }
+                }, 1000);
+            });
+            
+            // Анимация появления карточек при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за карточками изображений
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
